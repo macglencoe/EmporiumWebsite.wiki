@@ -38,7 +38,7 @@ By identifying cigars this way, it ensures that there can exist no two cigars wi
 
 When using the CMS to create or edit a cigar, if the cigar's slug matches an existing one, it won't be allowed. 
 
-More about this: [Generation and Validation](#generation-and-validation)
+More about this: Next section
 
 ## Generation and Validation
 As mentioned in the previous section, a cigar's slug is a concatenation of it's brand and name. [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) are used to ensure it uses the correct format.
@@ -56,3 +56,7 @@ Then, two `replace()` regex operations are carried out on the resulting string:
   .replace(/\s+/g, '-')
   ```
   Effect: This replaces all spaces with hyphens (`-`)
+
+Before an attempt is made to submit a new cigar, or changes to an existing cigar, the system checks if the generated slug is unique. If it is not unique, the attempt to submit are blocked.
+
+More about this: [[Slug Validation & Generation]]
