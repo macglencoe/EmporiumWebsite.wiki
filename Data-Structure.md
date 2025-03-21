@@ -4,7 +4,7 @@ For information about how this data is handled within the code, see [[Data Handl
 ## What is JSON?
 'JavaScript Object Notation` is a lightweight format for storing and exchanging data. It is the preferred method for transmission of data between servers and web applications.
 
-JSON is made up of 'key/value pairs', arrays, and objects. 'Keys' are a string of letters, like "John", and a value can be anything from a string to an array to another object entirely.
+JSON is made up of 'key/value pairs', arrays, and objects. 'Keys' are a string of letters, like "first_name", and a value can be anything from a string to an array to another object entirely.
 
 For example:
 
