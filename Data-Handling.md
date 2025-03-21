@@ -16,7 +16,7 @@ export const getStaticProps = async ({ params }) => {
 }
 ```
 ## Local data
-The **CMS (Content Management System)** relies on an array of current changes being saved locally, so that it is both mutable and temporary. It is stored using the `localStorage` Web API.
+The **CMS (Content Management System)** relies on an array of current changes being saved locally, so that it is both mutable and persistent across pages. It is stored using the `localStorage` Web API.
 
 More about this: [[Data loading in CMS]]
 
