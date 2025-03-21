@@ -59,6 +59,6 @@ Then, two `replace()` regex operations are carried out on the resulting string:
   ```
   Effect: This replaces all spaces with hyphens (`-`)
 
-Before an attempt is made to submit a new cigar, or changes to an existing cigar, the system checks if the generated slug is unique. If it is not unique, the attempt to submit are blocked.
+Before an attempt is made to submit a new cigar, or changes to an existing cigar, the system checks if the generated slug is unique. If it is not unique, the attempt to submit is blocked.
 
 More about this: [[Slug Validation & Generation]]
