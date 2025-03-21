@@ -31,6 +31,8 @@ Here, <ins>best-coffee-shops-in-martinsburg</ins> is the *slug* of the URL. It's
 
 The term originates from newspaper publishing, where 'slugs' or 'slug-lines' were given to articles for internal use, allowing editors and staff to easily identify and manage them.
 
+More about this: [Wikipedia - Clean URL: Slug](https://en.wikipedia.org/wiki/Clean_URL#Slug)
+
 ## Why use slugs?
 Each cigar has its own slug, which is a concatenation of it's brand and name. For example, an *Oliva* cigar named *Serie G* would be identified by this slug: `oliva-serie-g`.
 
