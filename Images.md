@@ -185,8 +185,43 @@ Images may do the explanation more justice, however:
 }
 ```
 
+If `compressionProgress` is at or below 0, the progress bar is not shown.
+
 ### Replacement
 
+```jsx
+// imageUpload.js
+// ...
+
+if (props.onImageUpload) {
+    props.onImageUpload();
+}
+
+const response = await fetch('/api/uploadImage', {
+    method: 'POST',
+    body: formData,
+});
+
+```
+
+In `handleUpload`, before the request has been made to `api/uploadImage`, the `onImageUpload` prop event is called.
+
+```jsx
+// crudForm.js
+// ...
+
+const onImageUpload = () => {
+    if (localData.image) {
+        alert("Former image will now be deleted");
+        handleDeleteImage(localData.image)
+    }
+    // ...
+}
+```
+
+In the `CrudForm` component, this event checks if the local data already has an image URL, and if it does, it deletes it.
+
+This ensures that new uploads effectively _replace_ their predecessor, instead of just changing the URL and bloating the server storage.
 
 ## Deletion
 
