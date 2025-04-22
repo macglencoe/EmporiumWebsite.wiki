@@ -1,5 +1,6 @@
-// introduction
+Image handling and retrieval is a key feature of the Content Management System. This article outlines the steps taken to [upload an image](#uploading-an-image), [delete an image](#deletion), and [retrieve it from the server](#retrieval)
 
+Additionally, the all-important [fancy progress bar](#progress-bar) is briefly mentioned.
 ***
 
 
@@ -8,6 +9,8 @@
 ![Flow Chart](https://github.com/macglencoe/diagrams/blob/main/Images.jpg?raw=true)
 
 ## Uploading an image
+
+The `ImageUpload` component provides a file input field and a corresponding handler to set the file:
 
 ```jsx
 // imageUpload.js
@@ -27,7 +30,6 @@ export const ImageUpload = (props) => {
     )
 }
 ```
-In the `ImageUpload` component, a file input is available. The handler updates a `useState` variable, `selectedFile`, any time the input is changed.
 
 ### Processing
 
