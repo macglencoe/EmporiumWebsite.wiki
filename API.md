@@ -1,6 +1,7 @@
 # Table of Contents
 - [Commit File to GitHub](#commit-file-to-github)
 - [Upload Image to Vercel Blob Storage](#upload-image-to-vercel-blob-storage)
+- [Delete Image from Vercel Blob Storage](#delete-image-from-vercel-blob-storage)
 # Commit File to GitHub
 **Endpoint: `POST /api/commit`**
 
@@ -64,7 +65,7 @@ Requires the environment variable `BLOB_READ_WRITE_TOKEN` to be set server-side.
 ## Request
 **Method:**
 
-`Post`
+`POST`
 
 **Headers:**
 - N/A
@@ -102,3 +103,49 @@ Status Code | Description | Example Response
 `405` | Method not allowed | `{ "message": "GET requests are not allowed." }`
 `422` | File parsing failed | `{ "message": "Failed to process file: <reason>" }`
 `500` | Upload or read failed | `{ "message": "<error message>" }`
+
+# Delete Image from Vercel Blob Storage
+**Endpoint: `DELETE /api/deleteImage`**
+
+This endpoint deletes an image stored in [Vercel Blob Storage](https://vercel.com/docs/vercel-blob), using the public URL of the file.
+
+- The client must send the **exact blob URL** to delete
+- No validation is performed on the URL structure as of now; errors will come directly from the blob service if the file doesn't exist.
+
+## Authentication
+Requires the environment variable `BLOB_READ_WRITE_TOKEN` to be set server-side.
+
+## Request
+**Method:**
+
+`DELETE`
+
+**Headers**
+- `Content-Type: text/plain`
+
+**Body:**
+Plain text string of the public URL to delete
+
+**Example:**
+```
+https://<your-vercel-blob-url>/images/my-image.jpg
+```
+
+## Success Response
+
+**Status:**
+
+`200 OK`
+
+**Body:**
+```json
+{
+  "message": "Image deleted successfully"
+}
+```
+
+## Error Responses
+Status Code | Description | Example Response
+-- | -- | --
+`405` | Method not allowed | `{ "message": "GET requests are not allowed." }`
+`500` | Deletion failed | `{ "message": "Error deleting image: <reason>" }`
