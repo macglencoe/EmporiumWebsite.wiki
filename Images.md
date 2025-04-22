@@ -281,3 +281,14 @@ const onImageDeleteSuccess = () => {
 `onImageDeleteSuccess` removes the `image` key from localData.
 
 # Retrieval
+
+Retrieving an image is a very simple process, as the web address for the URL is stored in each cigar's metadata.
+```jsx
+// [slug].js
+// ...
+<ProductImage
+  src={cigar.image}
+  fallbackSearch={encodeURIComponent(cigar['Cigar Brand'] + ' ' + cigar['Cigar Name'])}
+/>
+// ...
+```
