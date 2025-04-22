@@ -56,7 +56,7 @@ export const resetData = async ({commitSha, force}) => {
     }
 }
 ```
-Finally, the local data is reset. The data and sha are first removed from `localStorage`, then fresh data and SHA is fetched and set.
+Finally, the local data is reset. The data and sha are first removed from `localStorage`, then fresh data and SHA are fetched and set.
 
 ## Automatic Reset
 ```jsx
