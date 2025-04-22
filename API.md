@@ -54,6 +54,10 @@ Status Code | Description | Example Response
 
 This endpoint allows uploading a single image file. The file is stored in [Vercel Blob Storage](https://vercel.com/docs/vercel-blob), and a public URL to the uploaded image is returned.
 
+- Only one file is accepted per request
+- The file is uploaded under the `images/` directory with its original file name, and a random suffix
+- The file's MIME type is preserved if provided by the client
+
 ## Authentication
 Requires the environment variable `BLOB_READ_WRITE_TOKEN` to be set server-side.
 
