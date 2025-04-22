@@ -225,4 +225,59 @@ This ensures that new uploads effectively _replace_ their predecessor, instead o
 
 ## Deletion
 
+```jsx
+// imageDelete.js
+
+export const ImageDelete = (props) => {
+    const handleDeleteImage = async () => {
+        await props.handleDeleteImage(props.url);
+    }
+    return (
+        <>
+        <div>
+            <button onClick={handleDeleteImage}>Delete Image</button>
+            // ...
+        </div>
+        </>
+    )
+}
+```
+
+The `ImageDelete` component allows for manual deletion of the current image by the user. The handler points to the `handleDeleteImage` prop event, eliminating the need for redundant code.
+
+```jsx
+// crudForm.js
+
+const handleDeleteImage = async (url) => {
+
+    const response = await fetch('/api/deleteImage', {
+        method: 'DELETE',
+        body: url
+    })
+
+    const data = await response.json();
+
+    if (response.ok) {
+        console.log('Image Deleted Successfully');
+        onImageDeleteSuccess();
+    } else {
+        console.error("Deletion failed: ", data.message)
+    }
+}
+```
+
+In `CrudForm`, `handleDeleteImage` sends a `DELETE` request to `api/deleteImage` with the url as the body. <u>Note that this is improper use of the body key in network requests, and should be changed later</u>
+
+After the response is confirmed as ok, the `onImageDeleteSuccess` function is called
+
+```jsx
+// crudForm.js
+
+const onImageDeleteSuccess = () => {
+    const { image, ...rest } = localData;
+    setLocalData(rest);}
+```
+
+`onImageDeleteSuccess` removes the `image` key from localData.
+
 # Retrieval
