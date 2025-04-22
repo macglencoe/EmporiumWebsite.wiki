@@ -1,5 +1,6 @@
 # Table of Contents
 - [Commit File to GitHub](#commit-file-to-github)
+- [Get GitHub Commits](#get-github-commits)
 - [Upload Image to Vercel Blob Storage](#upload-image-to-vercel-blob-storage)
 - [Delete Image from Vercel Blob Storage](#delete-image-from-vercel-blob-storage)
 # Commit File to GitHub
@@ -49,6 +50,69 @@ Status Code | Description | Example Response
 `405` | Method not allowed | `{ "message": "Only POST requests are allowed." }`
 `400–499` | GitHub API error (e.g., bad ref, auth) | `{ "error": { ...GitHub error object... } }`
 `500` | Internal server error | `{ "message": "Error committing file: <reason>" }`
+
+# Get GitHub Commits
+**Endpoint: `GET /api/getCommits`**
+
+Retrieves a paginated list of commits from a specific branch in the configured GitHub repository
+
+- The API directly proxies commit data from GitHub and does not alter the structure
+
+## Authentication
+- Requires the environment variable `GITHUB_TOKEN` to be set on the server
+- The token must have access to the specified repository
+
+## Request
+**Method:**
+
+`GET`
+
+**Query Parameters**
+Parameter | Type | Required | Default | Description
+-- | -- | -- | -- | --
+branch | string | No | main | The branch to fetch commits from
+per_page | number | No | 5 | Number of commits to fetch per page
+page | number | No | 1 | Pagination index (starts at 1)
+
+**Example**
+
+```bash
+GET /api/getCommits?branch=main&per_page=10&page=2
+```
+
+## Success Response
+
+**Status:**
+
+`200 OK`
+
+**Body**
+An array of commit objects from the GitHub API (same format as: [Github Commits API](https://docs.github.com/en/rest/commits/commits?apiVersion=2022-11-28)
+```json
+[
+  {
+    "sha": "abc123...",
+    "commit": {
+      "message": "Your commit message",
+      "author": {
+        "name": "Author Name",
+        "date": "2024-04-20T12:34:56Z"
+      },
+      ...
+    },
+    ...
+  }
+]
+```
+
+## Error Responses
+Status Code | Description | Example Response
+-- | -- | --
+`405` | Method not allowed | `{ "message": "Only GET requests are allowed." }`
+`500` | Missing token or internal error | `{ "message": "Github token not found." }`
+`4xx/5xx` | GitHub API errors | `{ "error": { ...GitHub error response... } }`
+
+
 
 # Upload Image to Vercel Blob Storage
 **Endpoint: `POST /api/uploadImage`**
