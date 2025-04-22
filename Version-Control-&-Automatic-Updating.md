@@ -181,7 +181,7 @@ It should be noted that in this comparison, the <u>_Server SHA_</u> is not used,
 
 Then, final mutations are done. This may involve replacing keys like `slug` with `new-slug`.
 
-- ```jsx
+```jsx
 // submit.js
 
 const commitToGit = async (commitData, branch) => {
@@ -203,6 +203,6 @@ const commitToGit = async (commitData, branch) => {
 ```
 A `POST` request is sent to `api/commit`, with the stringified data, file path, commit message, and branch included in the body. The stringified data will serve as the new raw content of the file specified in the file path.
 
-This API Endpoint will be documented in a separate article
+**This API Endpoint will be documented in a separate article**
 
-When 
+When the commit is received by GitHub, a new SHA will be generated. Additionally, a static site rebuild will be triggered, with the new data and SHA.
