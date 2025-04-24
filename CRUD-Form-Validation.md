@@ -5,30 +5,39 @@ The implementation has not been expanded to be usable for arrays.
 
 ## How validation is defined
 `<CrudForm>`'s property `dataFields` has been expanded to include required status, data type, and more for each field.
-Here, fields can be defined, and their responses as well. 
-```javascript
-const cigarFields = {
-    'Cigar Brand': {
-        required: true,
-        type: 'string',
-        message: 'Cigar brand is required'
+Here, fields can be defined, and their responses as well.
+
+`cigar-fields.json`:
+```json
+{
+    "Cigar Brand": {
+        "required": true,
+        "type": "string",
+        "message": "Cigar brand is required",
+        "autosuggest": true
+        
     },
-    'Cigar Name': {
-        required: true,
-        type: 'string',
-        message: 'Cigar name is required'
+    "Cigar Name": {
+        "required": true,
+        "type": "string",
+        "message": "Cigar name is required",
+        "autosuggest": false
     },
-    'Wrapper': {
-        type: 'string'
+    "Wrapper": {
+        "type": "string",
+        "autosuggest": true
     },
     ...
 }
 ``` 
-```html
+`edit.js`:
+```jsx
+import cigarFields from `...`
+// ...
 <CrudForm
-    ...
+    // ...
     dataFields={cigarFields}
-    ...
+    // ...
 ></CrudForm
 ``` 
 The method of validation for any definition is defined in the `ValidateField` method
