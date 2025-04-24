@@ -52,7 +52,6 @@ Before the image is uploaded to storage, though, it has to undergo some processi
 
 First, it must be compressed to a desirable file size. The max size for client uploads on Vercel is [4.5MB](https://vercel.com/docs/vercel-blob#server-and-client-uploads). However, to further cut down on storage usage, the target size for cigar images will be <u>1MB</u>, which is more than enough.
 
-The compression is done with the [browser-image-compression](https://www.npmjs.com/package/browser-image-compression) node library. 
 ```jsx
 // imageUpload.js
 import browserImageCompression from "browser-image-compression";
@@ -74,6 +73,7 @@ const handleUpload = async () => {
     }
 }
 ```
+The compression is done with the [browser-image-compression](https://www.npmjs.com/package/browser-image-compression) node library. 
 
 `browserImageCompression` `onProgress` event is set to `onProgress`, which is covered in [Progress Bar](#progress-bar)
 
