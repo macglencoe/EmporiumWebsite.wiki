@@ -1,5 +1,5 @@
-Welcome to the wiki for the King Street Emporium Website
+# King Street Emporium Website & Content Management System Documentation
 
-This is used primarily for documentation of code and code reviews, to ensure easy maintenance.
+In this wiki you will find articles documenting several systems within the website. 
 
-***
+This website is hosted with [Vercel](vercel.com)
