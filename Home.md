@@ -2,4 +2,4 @@
 
 In this wiki you will find articles documenting several systems within the website. 
 
-This website is hosted with [Vercel](vercel.com)
+This website is hosted with [Vercel](www.vercel.com)
