@@ -1,4 +1,3 @@
-# Review
 Slug validation is the mainstay for preventing duplicate entries, loops, and a myriad of other front and back-end issues.
 There are three modules in which slug validation takes place: `add.js`, `edit.js`, and `editnew.js`.
 In all three, `isSlugUnique: (localData)` is a method which is passed to the `<CrudForm>` component. There are currently some experimental variations between the modules, though.
