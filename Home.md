@@ -39,7 +39,24 @@ The CMS keeps track of changes by storing them locally. A SHA-based system check
 
 Product Images are uploaded through the CMS to **[Vercel Blob Storage](https://vercel.com/docs/vercel-blob)**, with automatic compression to conserve space. See [[Images]]
 
-# Key Features
+# CMS Key Features
 
+## JSON-Based Content Editing
 
+Unlike other Content Management Systems, this one is tailored to the needs of the online catalog. Instead of simply editing markdown files, a JSON Schema defines an input form, allowing a more visual, user-friendly way to directly interact with the structured JSON data.
 
+## Image Upload & Compression
+
+This CMS integrates with the blob storage API, allowing drag-and-drop uploads. Additionally, to conserve space on the blob, images are compressed right in the browser before uploading.
+
+## Validation
+
+A duplicate or missing slug can break the website. So, in each input form, validation is performed on necessary fields to prevent this.
+
+## Data Sync
+
+A SHA hash system compares local and server data versions, and updates local data automatically when new data is available on the server
+
+## Barcode Lookup
+
+This is a page provided to be used at the counter as a sort of non-transactional POS system. It allows for barcodes to be scanned, and the page displays the prices of the matching cigar(s). Additionally, a table is provided below which lists the prices of all cigars _without_ barcodes, grouped by brand. 
