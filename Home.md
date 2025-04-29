@@ -1,12 +1,12 @@
 # King Street Emporium Website & Content Management System Documentation
 
-The purpose of this wiki is to serve as a platform for documenting code and logic for future reference. 
+This wiki documents the architecture, functionality, and logic of the King Street Emporium Website and Content Management System (CMS). It is intended for development and maintenance reference.
 
 # Project Overview
 
-The King Street Emporium Website and Content Management System (CMS) are designed to provide a seamless, easy-to-manage online catalog for cigars, pipes, tobacco, coffee, and tea. The website showcases detailed product information through a directory-based structure, while the CMS allows administrators to efficiently update, add, and maintain content without direct code changes.
+The King Street Emporium Website and CMS manage an online catalog for cigars, pipes, tobacco, coffee, and tea. The website displays detailed product data through a directory-based structure. The CMS allows administrators to edit, add, and remove content without modifying the codebase.
 
-The CMS focuses on simplicity and reliability. Content is stored in structured JSON files, managed through a GitHub repository, and deployed via Vercel. The system gives administrators the ability to edit, add, and remove items, as well as upload images. The system also checks for errors in entry, compresses images, and displays change previews.
+Content is stored as structured JSON in a GitHub repository. The site is built using static generation with Next.js and deployed through Vercel. The CMS commits changes via the GitHub API and handles image uploads, data validation, error checking, and local change previews.
 
 # Getting Started with Local Development
 
@@ -15,16 +15,16 @@ The CMS focuses on simplicity and reliability. Content is stored in structured J
 2. [Install Node.js and npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
 
 3. Clone this repository
-   1. Navigate to the directory you wish to keep your local instance (something like `User/Documents/GitHub/EmporiumWebsite`)
-   2. Open CMD and [clone the repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository):
-      ```
+   1. Navigate to the target directory (something like `User/Documents/GitHub/EmporiumWebsite`)
+   2. Open a command prompt and [clone the repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository):
+      ```bash
       git clone https://github.com/macglencoe/EmporiumWebsite.git
       ```
-4. From the same directory as before, install dependencies with `npm`
+4. Install dependencies with `npm`
    ```
    npm install
    ```
-5. You are now ready to start a local development server. From the same directory as before:
+5. Start the local development server
    ```
    npm run dev
    ```
@@ -43,20 +43,20 @@ Product Images are uploaded through the CMS to **[Vercel Blob Storage](https://v
 
 ## JSON-Based Content Editing
 
-Unlike other Content Management Systems, this one is tailored to the needs of the online catalog. Instead of simply editing markdown files, a JSON Schema defines an input form, allowing a more visual, user-friendly way to directly interact with the structured JSON data.
+The CMS dynamically generates input forms based on a JSON Schema, allowing direct interaction with structured data without manual file editing.
 
 ## Image Upload & Compression
 
-This CMS integrates with the blob storage API, allowing drag-and-drop uploads. Additionally, to conserve space on the blob, images are compressed right in the browser before uploading.
+The CMS integrates with Vercel Blob Storage to enable drag-and-drop uploads. Images are compressed in-browser before upload to reduce storage usage.
 
 ## Validation
 
-A duplicate or missing slug can break the website. So, in each input form, validation is performed on necessary fields to prevent this.
+Input validation is performed on critical fields, including slugs, to prevent data issues that could impact site stability.
 
 ## Data Sync
 
-A SHA hash system compares local and server data versions, and updates local data automatically when new data is available on the server
+A SHA-based system automatically detects and updates local data when new data is available on the server.
 
 ## Barcode Lookup
 
-This is a page provided to be used at the counter as a sort of non-transactional POS system. It allows for barcodes to be scanned, and the page displays the prices of the matching cigar(s). Additionally, a table is provided below which lists the prices of all cigars _without_ barcodes, grouped by brand. 
+A specialized page allows barcode scanning at the counter to retrieve prices. It also lists cigars without barcodes, organized by brand. 
