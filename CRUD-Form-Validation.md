@@ -1,34 +1,62 @@
 # Review
 A framework for validation in CRUD forms has been made to be expanded in the future.
-Currently, only `required` metadata fields are validated.
-The implementation has not been expanded to be usable for arrays.
 
 ## How validation is defined
-`<CrudForm>`'s property `dataFields` has been expanded to include required status, data type, and more for each field.
-Here, fields can be defined, and their responses as well.
+`<CrudForm>`'s property `dataFields` now takes a [`jsonschema`](https://json-schema.org) object defining the data type, input type, required status, and more for each field. This is used both for defining input layout and validation. The standard cigar schema is found in `cigar-fields.json`
 
 `cigar-fields.json`:
 ```json
 {
-    "Cigar Brand": {
-        "required": true,
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "Cigar Brand": {
         "type": "string",
-        "message": "Cigar brand is required",
-        "autosuggest": true
-        
-    },
-    "Cigar Name": {
-        "required": true,
+        "inputType": "basic",
+        "autosuggest": true,
+        "missingMessage": "All cigars must have a brand"
+      },
+      "Cigar Name": {
         "type": "string",
-        "message": "Cigar name is required",
-        "autosuggest": false
-    },
-    "Wrapper": {
+        "inputType": "basic",
+        "autosuggest": false,
+        "missingMessage": "All cigars must have a name"
+      },
+      ...
+      "Strength_Profile": {
         "type": "string",
-        "autosuggest": true
+        "inputType": "mapped range",
+        "enum": ["", "Mild", "Mild-Medium", "Medium", "Medium-Full", "Full"],
+        "zero": true
+      },
+      ...
+      "Sizes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "Size": {
+              "type": "string",
+              "inputType": "basic",
+              "autosuggest": true
+            },
+            ...
+            "In_Stock": {
+              "type": "boolean",
+              "inputType": "checkbox"
+            },
+            "Price": {
+              "type": "string",
+              "inputType": "price",
+              "pattern": "^[0-9]+(\\.[0-9]{2})?$"
+            }
+          },
+          "required": ["Size"]
+        }
+      }
     },
-    ...
-}
+    "required": ["Cigar Brand", "Cigar Name"]
+  }
 ``` 
 `edit.js`:
 ```jsx
@@ -43,22 +71,19 @@ import cigarFields from `...`
 The method of validation for any definition is defined in the `ValidateField` method
 **`ValidateField` returns either `false` or an error message**
 ```javascript
-const validateField = (key, value, field) => {
-    if (field)
-    {
-        if (field.type == "number") {
-            if (!isNaN(parseInt(value))) {
-                return "This field must be a number";
-            } else return false;
+    const validateField = (key, value, field) => {
+        const required = props.dataFields.required;
+        if (field) {
+            if (required.includes(key)) {
+                if (!value || value.length === 0 || value === "null" || value === "") {
+                    return field.missingMessage ?? "This field is required";
+                } else return false;
+            }
+        } else {
+            console.log("no field")
         }
-        if (field.required) {
-            if (!value || value.length === 0 || value === "null" || value === "") {
-                return "This field is required";
-            } else return false;
-        }
+        return false;
     }
-    return false;
-}
 ``` 
 
 ## How validation is handled
