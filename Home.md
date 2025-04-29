@@ -31,11 +31,13 @@ The CMS focuses on simplicity and reliability. Content is stored in structured J
 
 # Architecture Overview
 
-The website is built with static pages, generated from product data on build. The product data is stored in a JSON file in the project repository.
+The entire website ([kingstreetemporium.com](https://kingstreetemporium.com)) is build with **[Next.js](https://nextjs.org)**, using static site generation for fast load times, routing, and SEO optimization. It is deployed on [Vercel](https://vercel.com/home) from this GitHub repository. All product data in the site is stored in structured JSON files in the repository, allowing static pages to be generated on build. 
 
-The CMS makes a copy of product data in local storage, then changes are made to that local data. When changes are ready to be submitted, the local data is sent to the project repository as a commit. More on this in [Version Control & Automatic Updating](Version-Control-&-Automatic-Updating)
+The Content Management System (CMS) is a fork of the public-facing website, deployed to a subdomain ([admin.kingstreetemporium.com](http://admin.kingstreetemporium.com)), with content management features added. This CMS allows administrators to edit data through a user-friendly interface without manual JSON editing. All changes made through the CMS are committed directly to GitHub using the GitHub API, maintaining a full version history of content updates.
 
-[!] An explanation of product data structure belongs here, but is yet to be written
+The CMS keeps track of changes by storing them locally. A SHA-based system checks if the local data matches the server version. If the server data is more recent, the local data is updated automatically. See [[Version-Control-&-Automatic-Updating]]
+
+Product Images are uploaded through the CMS to **[Vercel Blob Storage](https://vercel.com/docs/vercel-blob)**, with automatic compression to conserve space. See [[Images]]
 
 # Key Features
 
