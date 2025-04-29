@@ -1,8 +1,9 @@
-# Review
-This feature varies from module to module, and it should be revisited and streamlined later on.
-Original data is stored in the imported `consolidated_cigars.json` file. Throughout the entire site, it is used as a reference for comparisons and reversions.
-The method for comparing and reverting typically follows this procedure:
-1. Original data is obtained with `getStaticProps`
+In this system, original data is stored in the `consolidated_cigars.json` server file. This file serves as the source of truth for comparisons and reversion operations. Local data, saved in `localStorage`, enables temporary edits that do not overwrite the original until explicitly saved.
+
+> ⚠️ Note: This process varies slightly between modules and should be reviewed and unified in future refactors.
+
+# 1. Loading Original Data with `getStaticProps`
+The original cigar data is loaded statically at build time. This enables pages to be pre-rendered with cigar details.
 ```javascript
 export const getStaticProps = async ({ params }) => {
   const cigarsData = await import('../../../public/data/consolidated_cigars.json');
@@ -13,11 +14,13 @@ export const getStaticProps = async ({ params }) => {
   return { data: { cigar, allCigars: data } };
 }
 ``` 
-2. A variable is created which represents the local data. However, since local data is not accessible until the page loads, it is initialized as a copy of the original
+# 2. Initializing Local State
+A local state variable is initialized using the static props as a fallback until actual local data is loaded.
 ```javascript
 const [cigarLocalData, setCigarLocalData] = useState(props.data);
 ``` 
-3. Upon page load, local data is pulled from `localStorage`, and the aforementioned variable is replaced with this data
+# 3. Overriding with Temporary Local Data
+After the page mounts, the system checks `localStorage` for temporary edits. If any are found, they replace the default local state.
 ```javascript
 useEffect(() => {
   if (typeof window !== 'undefined') {
@@ -30,13 +33,15 @@ const pullTempData = () => {
   setCigarLocalData(firstCigarWithSameSlug);
 }
 ``` 
-4. Now that the original data (`props.data`) and temporary local data (`cigarLocalData`) are stored in their own variables, they can be compared to identify changes, or reverted like so:
+# 4. Comparing and Reverting Fields
+With both the original and local versions loaded, fields can be compared and reverted individually.
 ```javascript
 onMetadataRevert={(e) => {
     setCigarLocalData({ ...cigarLocalData, [e.target.name]: props.data[e.target.name] })
 }}
 ``` 
-5. When it is time to save new data back to the local array, it is done like so:
+# 5. Saving Changes to Local Storage
+When ready, changes are saved back to `localStorage`
 ```javascript
 localStorage.setItem('tempData_cigars', JSON.stringify(cigarLocalData));
 ``` 
