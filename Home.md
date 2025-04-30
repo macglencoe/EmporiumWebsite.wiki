@@ -31,9 +31,9 @@ Content is stored as structured JSON in a GitHub repository. The site is built u
 
 # Architecture Overview
 
-The entire website ([kingstreetemporium.com](https://kingstreetemporium.com)) is build with **[Next.js](https://nextjs.org)**, using static site generation for fast load times, routing, and SEO optimization. It is deployed on [Vercel](https://vercel.com/home) from this GitHub repository. All product data in the site is stored in structured JSON files in the repository, allowing static pages to be generated on build. 
+The entire website is built with **[Next.js](https://nextjs.org)**, using static site generation for fast load times, routing, and SEO optimization. It is deployed on [Vercel](https://vercel.com/home) from this GitHub repository. All product data in the site is stored in structured JSON files in the repository, allowing static pages to be generated on build. 
 
-The Content Management System (CMS) is a fork of the public-facing website, deployed to a subdomain ([admin.kingstreetemporium.com](http://admin.kingstreetemporium.com)), with content management features added. This CMS allows administrators to edit data through a user-friendly interface without manual JSON editing. All changes made through the CMS are committed directly to GitHub using the GitHub API, maintaining a full version history of content updates.
+The Content Management System (CMS) is a clone of the public-facing website ([kingstreetemporium.com](https://kingstreetemporium.com)), with content management features added, deployed to a subdomain ([admin.kingstreetemporium.com](http://admin.kingstreetemporium.com)). This CMS allows administrators to edit data through a user-friendly interface without manual JSON editing. All changes made through the CMS are committed directly to GitHub using the GitHub API, maintaining a full version history of content updates.
 
 The CMS keeps track of changes by storing them locally. A SHA-based system checks if the local data matches the server version. If the server data is more recent, the local data is updated automatically. See [[Version-Control-&-Automatic-Updating]]
 
