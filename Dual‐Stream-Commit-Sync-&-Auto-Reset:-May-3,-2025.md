@@ -6,14 +6,16 @@ The purpose of this patch is to eliminate over-triggering on unrelated commits, 
 
 Support has been added for a `path` query parameter in the `getCommits` API endpoint:
 ```diff
-@@ -6,6 +6,6 @@ export default async function handler(req, res) {
-
+--- a/pages/api/getCommits.js
++++ b/pages/api/getCommits.js
+@@ -7,4 +7,4 @@
 -    const { per_page = 5, page = 1, branch = "main" } = req.query;
 +    const { per_page = 5, page = 1, branch = "main", path } = req.query;
 
      const owner = 'macglencoe';
      const repo = 'EmporiumWebsite';
 
+@@ -16,1 +16,1 @@
 -    const githubApiUrl = `https://api.github.com/repos/${owner}/${repo}/commits?per_page=${per_page}&page=${page}&sha=${branch}`;
 +    const githubApiUrl = `https://api.github.com/repos/${owner}/${repo}/commits?per_page=${per_page}&page=${page}&sha=${branch}`+(path ? `&path=${path}` : '');
 ```
@@ -24,4 +26,83 @@ This allows the frontend the ability to request commits affecting a particular f
 
 This component is now responsible for fetching commits, getting the local commit, and the logic of comparing them and triggering a data reset if the conditions are met.
 
-> This documentation is incomplete. It will be finished later
+Three states are now tracked in this component:
+- `dataCommits`: tracks the recent commits to the data file
+- `recentDataCommitSha`: the SHA of the most recent data commit
+- `localCommitSha`: the SHA stored in `localStorage`
+
+```js
+// only commits touching cigar data file
+const [dataCommits, setDataCommits] = useState([]);
+const [recentDataCommitSha, setRecentDataCommitSha] = useState('');
+// local commit
+const [localCommitSha, setLocalCommitSha] = useState('');
+```
+
+These values states are obtained on mount, by fetching them in a `useEffect` with an empty dependency array
+
+```js
+useEffect(() => {
+    // fetch **only** commits touching cigar data file
+    fetch(`/api/getCommits?path=${encodeURIComponent('public/data/consolidated_cigars.json')}
+    &branch=cms&per_page=1`)
+    .then(r => { return r.json(); })
+    .then(data => { setDataCommits(data); });
+
+    // fetch local commit sha
+    if (!localStorage.getItem('tempData_sha')) return;
+    setLocalCommitSha(localStorage.getItem('tempData_sha'));
+}, []);
+```
+
+Another `useEffect` triggers when the `dataCommits` array is changed, obtaining the SHA of that commit
+
+```js
+useEffect(() => {
+    if (!dataCommits.length || dataCommits.length == 0) {
+        console.error("No data commits found.");
+        return;
+    };
+    setRecentDataCommitSha(dataCommits[0].sha);
+}, [dataCommits]);
+```
+
+Finally, the logic of comparing our SHAs and isolating the conditions for a data reset is triggered in another `useEffect` when the SHA of either the server's commit or the most recent data commit changes.
+
+The logic follows as such: If the local commit isn't up to date with the most recent data commit, and the server commit is the most recent data commit, trigger a data reset
+
+> Note: This logic needs to be amended to also trigger a data reset when the local commit isn't up to date with the most recent data commit, and the server commit *isn't* the most recent data commit, but it *is* the most recent of all commits
+
+```js
+useEffect(() => {
+    if (!serverCommitSha || !recentDataCommitSha) return;
+    
+    if (localCommitSha === recentDataCommitSha) return;
+
+    if (serverCommitSha === recentDataCommitSha) handleUpdate();
+
+}, [serverCommitSha, recentDataCommitSha]);
+```
+
+# Submit page commit table
+
+The commit table on `/submit` has been upgraded to show two streams:
+1. **Data Commits vs. All Commits**: Shows whether the current (or upcoming) commit is a data commit, or ahead of the last data commit
+2. **Data Commits vs. Local Commit**: shows four possible states:
+   - **Case 1**: Local up-to-date with data commit → "="
+   - **Case 2**: Out-of-sync and build in progress: → loading spinner
+   - **Case 3**: Local ahead of data commit → "<"
+   - **Case 4**: Server ahead of local → page refresh icon
+
+# Comparison logic removed from `resetData.js`
+
+Now, `resetData.js` will always trigger a data reset regardless of the conditions. The logic for comparisons has been moved to the `DataUpdate` component.
+
+```diff
+--- a/utils/resetData.js
++++ b/utils/resetData.js
+@@ -7,4 +7,2 @@
+
+-    const localSha = localStorage.getItem('tempData_sha');
+-    if (commitSha == localSha && !force) return;
+```
