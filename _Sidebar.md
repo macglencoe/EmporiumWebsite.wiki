@@ -15,4 +15,4 @@
 
 # Updates
 - [[April 30 2024 | April 30 2024 Updates]]
-- [[Dual‐Stream Commit Sync & Auto Reset: May 3, 2025]]
+- [[May 3, 2025 | Dual‐Stream Commit Sync & Auto Reset: May 3, 2025]]
