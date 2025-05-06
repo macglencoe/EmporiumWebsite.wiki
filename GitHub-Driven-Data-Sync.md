@@ -2,6 +2,8 @@
 The GitHub-Driven Data Sync feature replaces the previously used static JSON data (baked into the build at deploy time) with dynamic runtime fetching directly from GitHub. This ensures the Content Management System (CMS) always uses the latest cigar data without waiting for a full rebuild.
 
 # Motivation
+This feature is an adaption from the goal described in [[Dual-Stream Commit Sync & Auto Reset | Dual‐Stream Commit Sync & Auto Reset: May 3, 2025]]. However, that feature was doomed due to the impossible nature of isolating the exact conditions for triggering data updates and locking commits based solely on local, server, and recent data SHAs. 
+
 Previously, static data from build-time served as the primary "source of truth" for diffs, reverts, and data initialization. However, this approach made updates on the CMS cumbersome, requiring frequent rebuilds and complicated SHA comparison logic. The GitHub-Driven Data Sync resolves this by fetching and caching live data directly from GitHub commits on each update.
 
 # Data Sources
@@ -9,7 +11,7 @@ Previously, static data from build-time served as the primary "source of truth" 
 - Provided at build time
 - Currently only used for routing (since Next.js requires static data for paths) and as initial state values for React `useState` hooks.
 
-## 2. Original Data (`originData_*`)
+## 2. Canonical Data (`originData_*`)
 - Stored in `localStorage`
 - Fetched during runtime directly from GitHub
 - Serves as the canonical reference point for all diffs, comparisons, and reverts.
