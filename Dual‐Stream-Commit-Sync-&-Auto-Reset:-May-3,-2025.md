@@ -1,6 +1,10 @@
-The Version Control & Automatic Update feature has been updated to depend on commits from the data file, rather than all commits.
+> ⚠️ **DEPRECATED**: This “Dual-Stream Commit Sync & Auto Reset” system was replaced by the newer **[[GitHub-Driven Data Sync]]**.
 
-The purpose of this patch is to eliminate over-triggering on unrelated commits, refactoring from a simple `any push → reset` system into a two-pronged approach that allows general code fixes or features to be pushed without triggering a data reset on any clients.
+The Version Control & Automatic Update feature was updated to depend on commits from the data file, rather than all commits.
+
+The purpose of this patch was to eliminate over-triggering on unrelated commits, refactoring from a simple `any push → reset` system into a two-pronged approach that allows general code fixes or features to be pushed without triggering a data reset on any clients.
+
+In practice, if the client missed the data-file build and the very next build was a code-only commit, this logic never fired, causing the client to remain permanently out-of-sync.
 
 # First, a small change to the API
 
@@ -22,6 +26,8 @@ Support has been added for a `path` query parameter in the `getCommits` API endp
 
 This allows the frontend the ability to request commits affecting a particular file, instead of all commits. In this case, we will be using it for the data file.
 
+> ⚠️ In the new design we still use `path`, but we now also fetch the JSON at that SHA directly from GitHub instead of waiting for a build.
+
 # `DataUpdate` component enhancements
 
 This component is now responsible for fetching commits, getting the local commit, and the logic of comparing them and triggering a data reset if the conditions are met.
@@ -32,6 +38,7 @@ Three states are now tracked in this component:
 - `localCommitSha`: the SHA stored in `localStorage`
 
 ```js
+// LEGACY: used before GitHub-Driven Data Sync
 // only commits touching cigar data file
 const [dataCommits, setDataCommits] = useState([]);
 const [recentDataCommitSha, setRecentDataCommitSha] = useState('');
@@ -42,6 +49,7 @@ const [localCommitSha, setLocalCommitSha] = useState('');
 These values states are obtained on mount, by fetching them in a `useEffect` with an empty dependency array
 
 ```js
+// LEGACY: used before GitHub-Driven Data Sync
 useEffect(() => {
     // fetch **only** commits touching cigar data file
     fetch(`/api/getCommits?path=${encodeURIComponent('public/data/consolidated_cigars.json')}
@@ -58,6 +66,7 @@ useEffect(() => {
 Another `useEffect` triggers when the `dataCommits` array is changed, obtaining the SHA of that commit
 
 ```js
+// LEGACY: used before GitHub-Driven Data Sync
 useEffect(() => {
     if (!dataCommits.length || dataCommits.length == 0) {
         console.error("No data commits found.");
@@ -71,9 +80,8 @@ Finally, the logic of comparing our SHAs and isolating the conditions for a data
 
 The logic follows as such: If the local commit isn't up to date with the most recent data commit, and the server commit is the most recent data commit, trigger a data reset
 
-> Note: This logic needs to be amended to also trigger a data reset when the local commit isn't up to date with the most recent data commit, and the server commit *isn't* the most recent data commit, but it *is* the most recent of all commits
-
 ```js
+// LEGACY: used before GitHub-Driven Data Sync
 useEffect(() => {
     if (!serverCommitSha || !recentDataCommitSha) return;
     
@@ -83,6 +91,8 @@ useEffect(() => {
 
 }, [serverCommitSha, recentDataCommitSha]);
 ```
+> This SHA-equality + build-match logic still couldn’t catch “missed data then code” scenarios, and could race against a build in progress, leading to stale data.
+
 
 # Submit page commit table
 
@@ -99,6 +109,7 @@ The commit table on `/submit` has been upgraded to show two streams:
 Now, `resetData.js` will always trigger a data reset regardless of the conditions. The logic for comparisons has been moved to the `DataUpdate` component.
 
 ```diff
+# LEGACY: used before GitHub-Driven Data Sync
 --- a/utils/resetData.js
 +++ b/utils/resetData.js
 @@ -7,4 +7,2 @@
