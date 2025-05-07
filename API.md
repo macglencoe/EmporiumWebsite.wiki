@@ -1,3 +1,6 @@
+> This API was refactored on May 7th, 2025: [[Legacy API Refactor]]
+
+---
 
 # Table of Contents
 - [Commit (Create/Update) File to GitHub](#commit-createupdate-file-to-github)  
@@ -5,6 +8,8 @@
 - [List GitHub Commits](#list-github-commits)  
 - [Upload Image to Vercel Blob Storage](#upload-image-to-vercel-blob-storage)  
 - [Delete Image from Vercel Blob Storage](#delete-image-from-vercel-blob-storage)  
+
+---
 
 ---
 
