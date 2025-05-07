@@ -108,9 +108,10 @@ GET /api/files/public/data/consolidated_cigars.json?sha=abc123
 ## List GitHub Commits
 
 > **Endpoint:**  
-> `GET /api/commits?branch=<branch>&per_page=<n>&page=<i>`  
+> `GET /api/commits?branch=<branch>&per_page=<n>&page=<i>&path=<file path>`  
 
 - Returns the raw commit objects from GitHub for the given branch.
+- `path` may be optionally specified to filter commits by affected file
 
 ### Authentication  
 Must have `GITHUB_TOKEN` set in your environment.
@@ -128,6 +129,7 @@ GET /api/commits?branch=main&per_page=10&page=2
 | branch    | string | `main`  | Branch name                           |
 | per_page  | number | `5`     | Commits per page                      |
 | page      | number | `1`     | Page index (1-based)                  |
+| path      | string | null    | Path of file to filter commits by     |
 
 ### Success Response  
 
