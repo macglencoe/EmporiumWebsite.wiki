@@ -1,4 +1,4 @@
-Image handling and retrieval is a key feature of the Content Management System. This article outlines the steps taken to [upload an image](#uploading-an-image), [delete an image](#deletion), and [retrieve it from the server](#retrieval)
+Image handling and retrieval is a key feature of the Content Management System. This article outlines the steps taken to [[Images#Uploading an image|upload an image]], [delete an image](#deletion), and [retrieve it from the server](#retrieval)
 
 Additionally, the all-important [fancy progress bar](#progress-bar) is briefly mentioned.
 ***
