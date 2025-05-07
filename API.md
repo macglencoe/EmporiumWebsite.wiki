@@ -1,215 +1,225 @@
+
 # Table of Contents
-- [Commit File to GitHub](#commit-file-to-github)
-- [Get GitHub Commits](#get-github-commits)
-- [Upload Image to Vercel Blob Storage](#upload-image-to-vercel-blob-storage)
-- [Delete Image from Vercel Blob Storage](#delete-image-from-vercel-blob-storage)
-# Commit File to GitHub
-**Endpoint: `POST /api/commit`**
+- [Commit (Create/Update) File to GitHub](#commit-createupdate-file-to-github)  
+- [Get File Content from GitHub](#get-file-content-from-github)  
+- [List GitHub Commits](#list-github-commits)  
+- [Upload Image to Vercel Blob Storage](#upload-image-to-vercel-blob-storage)  
+- [Delete Image from Vercel Blob Storage](#delete-image-from-vercel-blob-storage)  
 
-- If the file specified already exists, the current `sha` is fetched and included in the final request to perform an update.
+---
 
-- The content is base64-encoded automatically before being sent to GitHub
+## Commit (Create/Update) File to GitHub
 
-## Authentication:
-Requires the environment variable `GITHUB_TOKEN` to be set server-side (not passed by the client).
-## Request
-**Method:**
+> **Endpoint:**  
+> `PUT /api/files/<path>`  
+>  
+> *e.g.*  
+> `PUT /api/files/public/data/consolidated_cigars.json`
 
-`POST`
+- Idempotent upsert: if the file exists on the target branch, its `sha` is fetched and included to update; otherwise it’s created.  
+- Request body fields are:  
+  - `content` (string): Base64‐encoded file contents  
+  - `message` (string): Commit message  
+  - `branch` (string, default `"main"`): Target branch
 
-**Headers:**
-- `Content-Type: application/json`
+### Authentication  
+Must have `GITHUB_TOKEN` set in your environment.  
 
-**Body (JSON):**
-```json
+### Request
+
+```http
+PUT /api/files/public/data/consolidated_cigars.json
+Content-Type: application/json
+
 {
-  "filePath": "path/to/file/in/repo",
-  "content": "${fileContent}",
-  "message": "Updated example.json",
+  "content": "eyJmb28iOiJiYXIifQo=", 
+  "message": "Update cigars data",
   "branch": "main"
 }
 ```
-## Success Response
-**Status:**
 
-`200 OK`
+### Success Response  
 
-**Body:**
-```json
-{
-  "message": "Committed successfully",
-  "commitData": {
-    "..."
-  }
-}
-```
-
-## Error Responses
-Status Code | Description | Example Response
--- | -- | --
-`405` | Method not allowed | `{ "message": "Only POST requests are allowed." }`
-`400–499` | GitHub API error (e.g., bad ref, auth) | `{ "error": { ...GitHub error object... } }`
-`500` | Internal server error | `{ "message": "Error committing file: <reason>" }`
-
-# Get GitHub Commits
-**Endpoint: `GET /api/getCommits`**
-
-Retrieves a paginated list of commits from a specific branch in the configured GitHub repository
-
-- The API directly proxies commit data from GitHub and does not alter the structure
-
-## Authentication
-- Requires the environment variable `GITHUB_TOKEN` to be set on the server
-- The token must have access to the specified repository
-
-## Request
-**Method:**
-
-`GET`
-
-**Query Parameters**
-Parameter | Type | Required | Default | Description
--- | -- | -- | -- | --
-branch | string | No | main | The branch to fetch commits from
-per_page | number | No | 5 | Number of commits to fetch per page
-page | number | No | 1 | Pagination index (starts at 1)
-
-**Example**
-
-```bash
-GET /api/getCommits?branch=main&per_page=10&page=2
-```
-
-## Success Response
-
-**Status:**
-
-`200 OK`
-
-**Body**
-An array of commit objects from the GitHub API (same format as: [Github Commits API](https://docs.github.com/en/rest/commits/commits?apiVersion=2022-11-28)
-```json
-[
+- **Status:** `200 OK`  
+- **Body:**
+  ```json
   {
-    "sha": "abc123...",
-    "commit": {
-      "message": "Your commit message",
-      "author": {
-        "name": "Author Name",
-        "date": "2024-04-20T12:34:56Z"
-      },
-      ...
-    },
-    ...
+    "message": "Committed successfully",
+    "result": {
+      /* GitHub’s response object for the commit/update */
+    }
   }
-]
-```
-
-## Error Responses
-Status Code | Description | Example Response
--- | -- | --
-`405` | Method not allowed | `{ "message": "Only GET requests are allowed." }`
-`500` | Missing token or internal error | `{ "message": "Github token not found." }`
-`4xx/5xx` | GitHub API errors | `{ "error": { ...GitHub error response... } }`
-
-
-
-# Upload Image to Vercel Blob Storage
-**Endpoint: `POST /api/uploadImage`**
-
-This endpoint allows uploading a single image file. The file is stored in [Vercel Blob Storage](https://vercel.com/docs/vercel-blob), and a public URL to the uploaded image is returned.
-
-- Only one file is accepted per request
-- The file is uploaded under the `images/` directory with its original file name, and a random suffix
-- The file's MIME type is preserved if provided by the client
-
-## Authentication
-Requires the environment variable `BLOB_READ_WRITE_TOKEN` to be set server-side.
-
-## Request
-**Method:**
-
-`POST`
-
-**Headers:**
-- N/A
-
-**Body (Form Data):**
-Key | Type | Required | Description
--- | -- | -- | --
-file | File | ✅ | The image file to upload
-
-  **Example:**
-  ```js
-  const formData = new FormData();
-  formData.append('file', myFile);
-
-
-  const response = await fetch('/api/uploadImage', {
-      method: 'POST',
-      body: formData,
-  });
   ```
 
-## Success Response
-**Status:** `200 OK`
+### Error Responses
 
-**Body:**
-```json
-{ "url": "https://<vercel-blob-url>/images/my-image.jpg" }
-```
-- `url`: Publicly accessible URL for the uploaded image in Vercel Blob Storage
+| Status | When                                             | Body                                               |
+|--------|--------------------------------------------------|----------------------------------------------------|
+| 400    | Missing/invalid `content` or `message`           | `{ "message": "content (string) and message are required" }` |
+| 405    | Wrong HTTP method                                | `{ "message": "Method XYZ Not Allowed" }`          |
+| 4xx    | GitHub API rejects (e.g. bad branch/ref, auth)   | `{ "error": { …GitHub error payload… } }`          |
+| 500    | Internal/server error                            | `{ "message": "Error committing file: <reason>" }` |
 
-## Error Responses
-Status Code | Description | Example Response
--- | -- | --
-`400` | No valid file provided | `{ "message": "No valid file uploaded." }`
-`405` | Method not allowed | `{ "message": "GET requests are not allowed." }`
-`422` | File parsing failed | `{ "message": "Failed to process file: <reason>" }`
-`500` | Upload or read failed | `{ "message": "<error message>" }`
+---
 
-# Delete Image from Vercel Blob Storage
-**Endpoint: `DELETE /api/deleteImage`**
+## Get File Content from GitHub
 
-This endpoint deletes an image stored in [Vercel Blob Storage](https://vercel.com/docs/vercel-blob), using the public URL of the file.
+> **Endpoint:**  
+> `GET /api/files/<path>?sha=<commitSha>`  
+>  
+> *e.g.*  
+> `GET /api/files/public/data/consolidated_cigars.json?sha=abc123`
 
-- The client must send the **exact blob URL** to delete
-- No validation is performed on the URL structure as of now; errors will come directly from the blob service if the file doesn't exist.
+- Proxies the raw contents of the file at the specified commit (or branch HEAD if no `sha`).  
+- Automatically parses JSON; returns raw text for non-JSON content.
 
-## Authentication
-Requires the environment variable `BLOB_READ_WRITE_TOKEN` to be set server-side.
+### Authentication  
+Must have `GITHUB_TOKEN` set in your environment.
 
-## Request
-**Method:**
+### Request
 
-`DELETE`
-
-**Headers**
-- `Content-Type: text/plain`
-
-**Body:**
-Plain text string of the public URL to delete
-
-**Example:**
-```
-https://<your-vercel-blob-url>/images/my-image.jpg
+```http
+GET /api/files/public/data/consolidated_cigars.json?sha=abc123
 ```
 
-## Success Response
+### Success Response  
 
-**Status:**
+- **Status:** `200 OK`  
+- **Body:**  
+  - JSON files → parsed JSON  
+  - Other files → raw text  
 
-`200 OK`
+### Error Responses
 
-**Body:**
-```json
-{
-  "message": "Image deleted successfully"
-}
+| Status | When                                    | Body                                  |
+|--------|-----------------------------------------|---------------------------------------|
+| 400    | Missing file path                       | `{ "message": "Missing file path" }`  |
+| 405    | Wrong HTTP method                       | `{ "message": "Method XYZ Not Allowed" }`  |
+| 4xx    | GitHub API error (e.g. file not found)  | `{ "message": "<GH error text>" }`    |
+| 500    | Internal/server error                   | `{ "message": "<error details>" }`    |
+
+---
+
+## List GitHub Commits
+
+> **Endpoint:**  
+> `GET /api/commits?branch=<branch>&per_page=<n>&page=<i>`  
+
+- Returns the raw commit objects from GitHub for the given branch.
+
+### Authentication  
+Must have `GITHUB_TOKEN` set in your environment.
+
+### Request
+
+```http
+GET /api/commits?branch=main&per_page=10&page=2
 ```
 
-## Error Responses
-Status Code | Description | Example Response
--- | -- | --
-`405` | Method not allowed | `{ "message": "GET requests are not allowed." }`
-`500` | Deletion failed | `{ "message": "Error deleting image: <reason>" }`
+### Query Parameters
+
+| Parameter | Type   | Default | Description                           |
+|-----------|--------|---------|---------------------------------------|
+| branch    | string | `main`  | Branch name                           |
+| per_page  | number | `5`     | Commits per page                      |
+| page      | number | `1`     | Page index (1-based)                  |
+
+### Success Response  
+
+- **Status:** `200 OK`  
+- **Body:**  
+  ```json
+  [
+    {
+      "sha": "abc123...",
+      "commit": { /* commit details */ },
+      /* …other GitHub API fields… */
+    },
+    /* …more commits… */
+  ]
+  ```
+
+### Error Responses
+
+| Status | When                                   | Body                              |
+|--------|----------------------------------------|-----------------------------------|
+| 405    | Wrong HTTP method                      | `{ "message": "Method XYZ Not Allowed" }`  |
+| 500    | Missing token or internal error        | `{ "message": "Github token not found." }` |
+| 4xx/5xx| GitHub API errors                      | `{ "error": { …GitHub error… } }` |
+
+---
+
+## Upload Image to Vercel Blob Storage
+
+> **Endpoint:**  
+> `POST /api/images`  
+
+- Accepts a single file under form-field `file`.  
+- Stores it at `images/<timestamp>-<originalName>` in Vercel Blob Storage.  
+- Returns a public URL.
+
+### Authentication  
+Must have `BLOB_READ_WRITE_TOKEN` set in your environment.
+
+### Request
+
+```js
+const form = new FormData();
+form.append('file', myFile);
+
+fetch('/api/images', {
+  method: 'POST',
+  body: form,
+});
+```
+
+### Success Response  
+
+- **Status:** `201 Created`  
+- **Body:**  
+  ```json
+  { "url": "https://<blob-domain>/images/1591234567890-my-image.jpg" }
+  ```
+
+### Error Responses
+
+| Status | When                                 | Body                                        |
+|--------|--------------------------------------|---------------------------------------------|
+| 400    | No `file` in form                    | `{ "message": "No file provided under “file” key." }` |
+| 422    | Multipart parsing failed             | `{ "message": "File upload error: <reason>" }`       |
+| 405    | Wrong HTTP method                    | `{ "message": "Method XYZ Not Allowed" }`            |
+| 500    | Read/upload error                    | `{ "message": "Upload failed: <error>" }`            |
+
+---
+
+## Delete Image from Vercel Blob Storage
+
+> **Endpoint:**  
+> `DELETE /api/images?url=<blobUrl>`  
+
+- Deletes the blob at the exact URL provided.
+
+### Authentication  
+Must have `BLOB_READ_WRITE_TOKEN` set in your environment.
+
+### Request
+
+```http
+DELETE /api/images?url=https%3A%2F%2F<blob-domain>%2Fimages%2F1591234567890-my-image.jpg
+```
+
+### Success Response  
+
+- **Status:** `200 OK`  
+- **Body:**  
+  ```json
+  { "message": "Image deleted successfully" }
+  ```
+
+### Error Responses
+
+| Status | When                                | Body                                      |
+|--------|-------------------------------------|-------------------------------------------|
+| 400    | Missing `url` param                 | `{ "message": "Missing ?url=<blob-url> to delete." }` |
+| 405    | Wrong HTTP method                   | `{ "message": "Method XYZ Not Allowed" }`|
+| 500    | Deletion error                      | `{ "message": "Error deleting image: <reason>" }` |
