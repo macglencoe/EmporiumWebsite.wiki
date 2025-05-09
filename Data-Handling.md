@@ -3,8 +3,7 @@
 This page and subsidiary pages concern how data is retrieved and processed within the website's code. 
 
 # Retrieval
-## Canonical data
-### Public site (`main`)
+## Public site (`main`)
 In the `main` branch of the site, original data is stored in JSON arrays in `/public/data`. In order to retrieve this data, the `getStaticProps` method is used:
 ```javascript
 export const getStaticProps = async ({ params }) => {
@@ -16,13 +15,14 @@ export const getStaticProps = async ({ params }) => {
   return { data: { cigar, allCigars: data } };
 }
 ```
-### Admin web-app (`cms`)
-In the Content Management System (CMS) web-app, canonical data is stored locally using the `localStorage` Web API. This enables canonical data to be instantly fetched from GitHub, instead of waiting for deployment to finish.
+## Content Management System web-app (`cms`)
+### Canonical data
+Canonical data is stored locally using the `localStorage` Web API. This enables canonical data to be instantly fetched from GitHub, instead of waiting for deployment to finish.
 
-More on this: [[Github Driven Data Sync]]
+More about this: [[Github Driven Data Sync]]
 
-## Temporary data
-The **CMS (Content Management System)** relies on an array of current changes being saved locally, so that it is both mutable and persistent across pages. It is stored using the `localStorage` Web API.
+### Temporary data
+The **CMS** relies on an array of current changes being saved locally, so that it is both mutable and persistent across pages. It is stored using the `localStorage` Web API.
 
 More about this: [[Data loading in CMS]]
 
