@@ -19,12 +19,12 @@ export const getStaticProps = async ({ params }) => {
 ### Canonical data
 Canonical data is stored locally using the `localStorage` Web API. This enables canonical data to be instantly fetched from GitHub, instead of waiting for deployment to finish.
 
-More about this: [[Github Driven Data Sync]]
+*More about this: [[Github Driven Data Sync]]*
 
 ### Temporary data
 The **CMS** relies on an array of current changes being saved locally, so that it is both mutable and persistent across pages. It is stored using the `localStorage` Web API.
 
-More about this: [[Temporary Data in CMS]]
+*More about this: [[Temporary Data in CMS]]*
 
 # Slugs
 ## What is a slug?
@@ -37,7 +37,7 @@ Here, <ins>best-coffee-shops-in-martinsburg</ins> is the *slug* of the URL. It's
 
 The term originates from newspaper publishing, where 'slugs' or 'slug-lines' were given to articles for internal use, allowing editors and staff to easily identify and manage them.
 
-More about this: [Wikipedia - Clean URL: Slug](https://en.wikipedia.org/wiki/Clean_URL#Slug)
+*More about this: [Wikipedia - Clean URL: Slug](https://en.wikipedia.org/wiki/Clean_URL#Slug)*
 
 ## Why use slugs?
 Each cigar has its own slug, which is a concatenation of it's brand and name. For example, an *Oliva* cigar named *Serie G* would be identified by this slug: `oliva-serie-g`.
@@ -46,7 +46,7 @@ By identifying cigars this way, it ensures that there can exist no two cigars wi
 
 When using the CMS to create or edit a cigar, if the cigar's slug matches an existing one, it won't be allowed. 
 
-More about this: Next section
+*More about this: Next section*
 
 ## Generation and Validation
 As mentioned in the previous section, a cigar's slug is a concatenation of it's brand and name. [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) are used to ensure it uses the correct format.
@@ -67,4 +67,4 @@ Then, two `replace()` regex operations are carried out on the resulting string:
 
 Before an attempt is made to submit a new cigar, or changes to an existing cigar, the system checks if the generated slug is unique. If it is not unique, the attempt to submit is blocked.
 
-More about this: [[Slug Validation & Generation]]
+*More about this: [[Slug Validation & Generation]]*
