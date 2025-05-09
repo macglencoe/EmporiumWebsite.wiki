@@ -2,7 +2,7 @@
 The GitHub-Driven Data Sync feature replaces the previously used static JSON data (baked into the build at deploy time) with dynamic runtime fetching directly from GitHub. This ensures the Content Management System (CMS) always uses the latest cigar data without waiting for a full rebuild.
 
 # Motivation
-This feature is an adaption from the goal described in [[Dual-Stream Commit Sync & Auto Reset | Dual‐Stream Commit Sync & Auto Reset: May 3, 2025]]. However, that feature was doomed due to the impossible nature of isolating the exact conditions for triggering data updates and locking commits based solely on local, server, and recent data SHAs. 
+This feature is an adaption from the goal described in [[Dual-Stream Commit Sync & Auto Reset | Dual‐Stream Commit Sync & Auto Reset]]. However, that feature was doomed due to the impossible nature of isolating the exact conditions for triggering data updates and locking commits based solely on local, server, and recent data SHAs. 
 
 Previously, static data from build-time served as the primary "source of truth" for diffs, reverts, and data initialization. However, this approach made updates on the CMS cumbersome, requiring frequent rebuilds and complicated SHA comparison logic. The GitHub-Driven Data Sync resolves this by fetching and caching live data directly from GitHub commits on each update.
 
