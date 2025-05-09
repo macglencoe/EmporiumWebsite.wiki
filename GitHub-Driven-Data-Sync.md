@@ -47,5 +47,5 @@ This means the user can send a commit to GitHub, refresh data, and immediately b
 
 # API Modifications
 
-Just like in [[Dual-Stream Commit Sync & Auto Reset | Dual‐Stream Commit Sync & Auto Reset: May 3, 2025#first-a-small-change-to-the-api]], the API endpoint `getCommits` supports filtering commits by file path (via `path` query parameter), allowing precise identification of the latest data-file commit.
+Just like in [[Dual-Stream Commit Sync & Auto Reset | Dual‐Stream Commit Sync & Auto Reset#first-a-small-change-to-the-api]], the API endpoint `getCommits` supports filtering commits by file path (via `path` query parameter), allowing precise identification of the latest data-file commit.
 
