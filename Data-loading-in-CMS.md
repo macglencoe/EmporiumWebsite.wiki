@@ -1,3 +1,5 @@
+> ⚠️ DEPRECATED: This article needs to be rewritten to reflect the changes in [[GitHub Driven Data Sync]] as well as focus on the process and lifecycle of <u>temporary data<u/>
+
 In this system, original data is stored in the `consolidated_cigars.json` server file. This file serves as the source of truth for comparisons and reversion operations. Local data, saved in `localStorage`, enables temporary edits that do not overwrite the original until explicitly saved.
 
 > ⚠️ Note: This process varies slightly between modules and should be reviewed and unified in future refactors.
