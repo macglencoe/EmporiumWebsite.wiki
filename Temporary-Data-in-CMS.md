@@ -22,7 +22,7 @@ const pullTempData = () => {
 ``` 
 
 # 3. Comparing and Reverting Data
-With both the original and local versions loaded, fields can be compared and reverted individually against the original data detailed in [[Github Driven Data Sync: Canonical Data|GitHub Driven Data Sync#2-canonical-data-origindata_]]
+With both the original and local versions loaded, fields can be compared and reverted individually against the original data detailed in [[GitHub-Driven-Data-Sync#2. Canonical Data (`originData_*`)|Github Driven Data Sync: Canonical Data]]
 ```javascript
 onMetadataRevert={(e) => {
     setCigarLocalData({ ...cigarLocalData, [e.target.name]: cigarOriginData[e.target.name] })
