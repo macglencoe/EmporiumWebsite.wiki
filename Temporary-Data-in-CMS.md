@@ -1,5 +1,3 @@
-> ⚠️ DEPRECATED: This article needs to be rewritten to reflect the changes in [[GitHub Driven Data Sync]] as well as focus on the process and lifecycle of <u>temporary data<u/>
-
 In the **Content Management System (CMS)** web-app, in order for changes to be made in batches, there must exist a mutable array which persists across pages. The best way to do this is storing a copy of the original data locally.
 
 # 1. Initializing Local State
