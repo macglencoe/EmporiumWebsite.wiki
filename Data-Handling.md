@@ -1,6 +1,6 @@
 > As of [e118610](https://github.com/macglencoe/EmporiumWebsite/commit/e1186100a232268d3271c190c07879b3f0cc3cc8) and until future updates, all data handling operations are only in the context of cigars.
 
-This page and subsidiary pages concern how data is retrieved and processed within the website's code. 
+This page concerns how data is retrieved and processed within the website's code. 
 
 # Retrieval
 ## Public site (`main`)
