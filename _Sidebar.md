@@ -1,7 +1,7 @@
 [[Home]]
 # Data
 - [[Data Handling]]
-- [[Data loading in CMS]]
+- [[Temporary Data in CMS]]
 - [[Data Structure]]
 - [[GitHub Driven Data Sync]]
 
