@@ -24,7 +24,7 @@ More about this: [[Github Driven Data Sync]]
 ### Temporary data
 The **CMS** relies on an array of current changes being saved locally, so that it is both mutable and persistent across pages. It is stored using the `localStorage` Web API.
 
-More about this: [[Data loading in CMS]]
+More about this: [[Temporary Data in CMS]]
 
 # Slugs
 ## What is a slug?
